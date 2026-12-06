@@ -8,6 +8,11 @@ use App\Http\Controllers\User\ProgressController;
 use App\Http\Controllers\Admin\ArticleController as AdminArticleController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\Admin\Auth\CurriculumController;
+use App\Http\Controllers\Admin\Auth\DeliveryController;
+use App\Http\Controllers\Admin\Auth\ArticleController;
+use App\Http\Controllers\Admin\Auth\BannerController;
+use App\Http\Controllers\Admin\Auth\TopController;
 
 // ウェルカムページ
 Route::get('/', function () {
@@ -41,12 +46,31 @@ Route::prefix('user')->name('user.')->group(function () {
 
 // 管理者画面
 Route::middleware('auth:admin')->prefix('auth:admin')->prefix('admin')->name('admin.')->group(function () {
-            Route::get('article_list', [AdminArticleController::class, 'showArticleList'])->name('show.article.list'); //管理お知らせページ
-            Route::delete('article/{id}', [AdminArticleController::class, 'destroyArticle'])->name('destroy.article');
+    Route::get('article_list', [AdminArticleController::class, 'showArticleList'])->name('show.article.list'); //管理お知らせページ
+    Route::delete('article/{id}', [AdminArticleController::class, 'destroyArticle'])->name('destroy.article');
 
-            Route::get('article_create', [AdminArticleController::class, 'showArticleCreate'])->name('show.article.create');
-            Route::post('article_create', [AdminArticleController::class, 'storeArticle'])->name('article.store'); 
+    Route::get('article_create', [AdminArticleController::class, 'showArticleCreate'])->name('show.article.create');
+    Route::post('article_create', [AdminArticleController::class, 'storeArticle'])->name('article.store'); 
 
-            Route::get('article_edit/{id}', [AdminArticleController::class, 'showArticleEdit'])->name('show.article.edit');
-            Route::put('article_update/{id}', [AdminArticleController::class, 'updateArticle'])->name('article.update');
+    Route::get('article_edit/{id}', [AdminArticleController::class, 'showArticleEdit'])->name('show.article.edit');
+    Route::put('article_update/{id}', [AdminArticleController::class, 'updateArticle'])->name('article.update');
+});
+
+
+// 管理者用のルート設定
+Route::prefix('admin')->name('admin.')->group(function () {
+        // 授業関連のルート
+        Route::prefix('curriculums')->name('curriculum.')->group(function () {
+            Route::get('/', [CurriculumController::class, 'index'])->name('index');          // 授業一覧画面
+            Route::get('/create', [CurriculumController::class, 'create'])->name('create');  // 新規授業登録画面
+            Route::post('/store', [CurriculumController::class, 'store'])->name('store');    // 新規授業登録処理
+            Route::get('/{id}/edit', [CurriculumController::class, 'edit'])->name('edit');   // 授業編集画面
+            Route::put('/{id}/update', [CurriculumController::class, 'update'])->name('update'); // 授業更新処理
+        });
+});
+
+// 配信関連のルート
+Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(function () {
+    Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
+    Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
 });

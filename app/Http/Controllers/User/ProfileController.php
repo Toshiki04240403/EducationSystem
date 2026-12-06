@@ -146,7 +146,7 @@ class ProfileController extends Controller
 
             DB::commit();
             session()->flash('success', 'パスワードを更新しました');
-            return redirect(route('user.show.password', $user));
+            return redirect()->route('user.show.password.edit');
 
         } catch (\Exception $e) {
             DB::rollBack();
