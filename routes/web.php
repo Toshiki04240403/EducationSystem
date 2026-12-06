@@ -74,3 +74,15 @@ Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(f
     Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
     Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
 });
+
+// 学年データ取得API
+Route::get('/grades/{gradeId}', [CurriculumController::class, 'filterByGrade'])->name('grades.filter');
+
+// お知らせ管理画面
+Route::get('/articles', [ArticleController::class, 'index'])->name('article.list'); // お知らせ管理画面
+
+// バナー管理画面
+Route::get('/banners', [BannerController::class, 'edit'])->name('banner.edit');     // バナー管理画面
+
+// トップ管理画面
+Route::get('/tops', [TopController::class, 'index'])->name('top.index');            // トップ管理画面
