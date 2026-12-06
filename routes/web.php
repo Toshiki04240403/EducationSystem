@@ -59,24 +59,24 @@ Route::middleware('auth:admin')->prefix('auth:admin')->prefix('admin')->name('ad
 
 // 管理者用のルート設定
 Route::prefix('admin')->name('admin.')->group(function () {
-        // 授業関連のルート
-        Route::prefix('curriculums')->name('curriculum.')->group(function () {
-            Route::get('/', [CurriculumController::class, 'index'])->name('index');          // 授業一覧画面
-            Route::get('/create', [CurriculumController::class, 'create'])->name('create');  // 新規授業登録画面
-            Route::post('/store', [CurriculumController::class, 'store'])->name('store');    // 新規授業登録処理
-            Route::get('/{id}/edit', [CurriculumController::class, 'edit'])->name('edit');   // 授業編集画面
-            Route::put('/{id}/update', [CurriculumController::class, 'update'])->name('update'); // 授業更新処理
-        });
+    // 授業関連のルート
+    Route::prefix('curriculums')->name('curriculum.')->group(function () {
+        Route::get('/', [CurriculumController::class, 'index'])->name('index');          // 授業一覧画面
+        Route::get('/create', [CurriculumController::class, 'create'])->name('create');  // 新規授業登録画面
+        Route::post('/store', [CurriculumController::class, 'store'])->name('store');    // 新規授業登録処理
+        Route::get('/{id}/edit', [CurriculumController::class, 'edit'])->name('edit');   // 授業編集画面
+        Route::put('/{id}/update', [CurriculumController::class, 'update'])->name('update'); // 授業更新処理
+    });
 });
 
 // 配信関連のルート
-    Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(function () {
-            Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
-            Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
-            Route::post('/store', [DeliveryController::class, 'store'])->name('store');      // 新規配信日時登録
-            Route::put('/update', [DeliveryController::class, 'update'])->name('update');    // 配信日時保存処理
-            Route::delete('/{deliveryId}', [DeliveryController::class, 'destroy'])->name('destroy'); // 削除処理
-        });
+Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(function () {
+    Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
+    Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
+    Route::post('/store', [DeliveryController::class, 'store'])->name('store');      // 新規配信日時登録
+    Route::put('/update', [DeliveryController::class, 'update'])->name('update');    // 配信日時保存処理
+    Route::delete('/{deliveryId}', [DeliveryController::class, 'destroy'])->name('destroy'); // 削除処理
+});
 
 // 学年データ取得API
 Route::get('/grades/{gradeId}', [CurriculumController::class, 'filterByGrade'])->name('grades.filter');
