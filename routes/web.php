@@ -70,10 +70,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 // 配信関連のルート
-Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(function () {
-    Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
-    Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
-});
+    Route::prefix('curriculums/{curriculumId}/delivery')->name('delivery.')->group(function () {
+            Route::get('/edit', [DeliveryController::class, 'edit'])->name('edit');          // 編集画面表示
+            Route::get('/create', [DeliveryController::class, 'create'])->name('create');    // 新規作成画面
+            Route::post('/store', [DeliveryController::class, 'store'])->name('store');      // 新規配信日時登録
+            Route::put('/update', [DeliveryController::class, 'update'])->name('update');    // 配信日時保存処理
+            Route::delete('/{deliveryId}', [DeliveryController::class, 'destroy'])->name('destroy'); // 削除処理
+        });
 
 // 学年データ取得API
 Route::get('/grades/{gradeId}', [CurriculumController::class, 'filterByGrade'])->name('grades.filter');
